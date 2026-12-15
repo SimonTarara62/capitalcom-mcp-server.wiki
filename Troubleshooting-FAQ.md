@@ -35,6 +35,14 @@ The bundle runs through `uv`, and Claude Desktop does not install it. Install
 `uv` from <https://docs.astral.sh/uv/getting-started/installation/>, then quit
 and reopen Claude Desktop. See [[Bundle Settings]].
 
+If `uv` is installed but the extension still does not start, check its version
+with `uv --version`. The bundle from 0.9.2 needs `uv` 0.7.0 or newer. On an older `uv` it
+does not start, because it installs with `--no-build`, and older versions refuse
+the bundle's own project under that flag. Run `uv self update` (or reinstall
+`uv` the way you first installed it), then quit and reopen Claude Desktop.
+0.7.0 is the oldest version the bundle from 0.9.2 starts with; a current `uv` is
+recommended, because older versions have published security advisories.
+
 ## "Daily order limit reached", "Size ... exceeds the limit", "Open position limit reached"
 
 These are the risk limits doing their job. `Daily order limit reached (20/20
@@ -65,7 +73,7 @@ of `uvx` in the entry's `command`: run `which uvx` in a terminal (for example
 
 The first launch of the bundle or of a `uvx` entry downloads Python packages,
 which can take longer than the client waits. Start it once in a terminal so the
-download is cached: `uvx capitalcom-mcp==0.9.1 doctor` (use the version your
+download is cached: `uvx capitalcom-mcp==0.9.2 doctor` (use the version your
 entry pins).
 
 ## "Trading is disabled" / `TradingDisabledError` or `EpicNotAllowedError`
@@ -162,7 +170,7 @@ actually happened. See "Ambiguous confirmations" in [[Safety Model]].
 it neither tracks the latest release nor stays fixed: what you get depends on
 what was cached. Use `uvx capitalcom-mcp@latest …` to refresh. For production
 or real-money use, pin the exact version in your client config, e.g.
-`"args": ["capitalcom-mcp==0.9.1"]` (CLI: `uvx capitalcom-mcp==0.9.1 run …`).
+`"args": ["capitalcom-mcp==0.9.2"]` (CLI: `uvx capitalcom-mcp==0.9.2 run …`).
 Pin to a version you've reviewed and bump deliberately after reading the
 CHANGELOG.
 
